@@ -5,7 +5,7 @@
   "tags": ["single sign-on", "Kerberos", "authentication", "intranet"],
   "author": "mathiastornblom",
   "review": ["Authentication"],
-  "notes": "Add a site to Delegated only when it has to pass the user's ticket on to another server. Remove NTLM if your sites use Kerberos only.",
+  "notes": "Add a site to Delegated only when it has to pass the user's ticket on to another server. Remove NTLM if your sites use Kerberos only. On eLux: with proxy credential passthrough on, add the proxy host to SPNEGO as well, because this replaces eLux's own value.",
   "policies": {
     "Authentication": {
       "SPNEGO": ["https://intranet.example.com"],

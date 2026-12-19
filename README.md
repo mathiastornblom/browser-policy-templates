@@ -66,6 +66,18 @@ Chrome reads every file in the folder in name order, and when two files set the 
 
 Templates that touch one of these keys say what happens on eLux in their notes, and the Chromium generator marks these settings with an **eLux** tag and tells you which value wins.
 
+### Firefox on eLux
+
+Firefox works differently. Each time it starts, eLux builds one policy file from three parts, in this order:
+
+| Part | Sets |
+| --- | --- |
+| `/usr/share/firefox/policies/unicon.json`, always | `BlockAboutAddons`, `BlockAboutConfig`, `BlockAboutProfiles`, `BlockAboutSupport`, `DisableSetDesktopBackground`, `DisableMasterPasswordCreation`, `DisableAppUpdate`, `DisableDeveloperTools`, `DisableFeedbackCommands`, `DisableFirefoxScreenshots`, `DisableFirefoxAccounts`, `DisableFirefoxStudies`, `DisableForgetButton`, `DisableFormHistory`, `DisablePocket`, `DisablePrivateBrowsing`, `DisableProfileImport`, `DisableProfileRefresh`, `DisableSafeMode`, `DisableSecurityBypass` `{"InvalidCertificate": false, "SafeBrowsing": false}`, `DisableSystemAddonUpdate`, `DisableTelemetry`, `DisplayBookmarksToolbar` `false`, `DisplayMenuBar` `false`, `DontCheckDefaultBrowser`, `EnableTrackingProtection` `{"Value": false, "Locked": false}`, `NoDefaultBookmarks`, `OfferToSaveLogins` `false`, `OverrideFirstRunPage` `""`, `InstallAddonsPermission` `{"Default": false}`, and `Handlers` for `ica` and `rdp` files. Names without a value are `true`. |
+| Scout and the device, when configured | `Proxy`, `Homepage`, `RequestedLocales` (always, the desktop language), `Certificates`, `SecurityDevices`, `Authentication` (proxy credential passthrough), `Handlers` and `AutoLaunchProtocolsFromOrigins` for Citrix links (SuppressPrompts) |
+| Your files in `/setup/firefox/policies/`, in name order | anything |
+
+So **your file always wins over eLux, whatever its name**. A policy in your file replaces eLux's as a whole; only `Handlers` and `Preferences` are merged entry by entry. Firefox templates that replace one of eLux's values say so in their notes, and the Firefox generator lists them in its summary.
+
 ## Share a template
 
 There are three ways, from easiest to most independent. [CONTRIBUTING.md](CONTRIBUTING.md) has every step.

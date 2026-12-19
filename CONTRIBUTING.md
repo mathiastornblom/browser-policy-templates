@@ -68,3 +68,4 @@ Use this when your team wants its own templates, maintained on its own schedule,
 - In `chromium/`, check the keys eLux sets itself ([On UniconOS / eLux](README.md#on-uniconos--elux)). If your template sets one of them to another value, say in `notes` what happens on eLux, starting with "On eLux:". The check fails otherwise.
 - Write the description in plain words for an administrator who has not read the policy documentation.
 - No logos, trademarks or branding of browser vendors or other companies.
+- In `firefox/`, the user's file always wins over eLux ([Firefox on eLux](README.md#firefox-on-elux)). If your template sets a policy that eLux also sets to another value, say in `notes` what it replaces, starting with "On eLux:". The check fails otherwise.

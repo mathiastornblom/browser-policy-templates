@@ -5,6 +5,7 @@
   "tags": ["proxy", "network"],
   "author": "mathiastornblom",
   "review": ["Proxy"],
+  "notes": "On eLux: this replaces the proxy of every Firefox application in Scout.",
   "policies": {
     "Proxy": {
       "Mode": "autoConfig",

@@ -5,6 +5,7 @@
   "tags": ["start page", "bookmarks", "intranet"],
   "author": "mathiastornblom",
   "review": ["Homepage", "ManagedBookmarks"],
+  "notes": "On eLux: this replaces the start page of every Firefox application in Scout, and eLux's own choice to hide the bookmarks toolbar.",
   "policies": {
     "DisplayBookmarksToolbar": "always",
     "Homepage": {

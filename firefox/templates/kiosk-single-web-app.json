@@ -5,7 +5,7 @@
   "tags": ["kiosk", "thin client", "web app"],
   "author": "mathiastornblom",
   "review": ["Homepage", "WebsiteFilter"],
-  "notes": "WebsiteFilter blocks all sites except the ones in Exceptions, so add every address the web app needs, such as its sign-in page. Start Firefox with --kiosk to also hide the address bar and toolbars; no policy does that.",
+  "notes": "WebsiteFilter blocks all sites except the ones in Exceptions, so add every address the web app needs, such as its sign-in page. Start Firefox with --kiosk to also hide the address bar and toolbars; no policy does that. On eLux: this replaces the start page of every Firefox application in Scout. Remove Homepage to keep those.",
   "policies": {
     "AllowFileSelectionDialogs": false,
     "BlockAboutAddons": true,
