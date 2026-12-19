@@ -1,0 +1,15 @@
+{
+  "id": "proxy-pac-file",
+  "name": "Proxy from a PAC file",
+  "description": "Uses your proxy auto-configuration (PAC) script for every connection, and users can't change the proxy. Put the address of your own PAC file in AutoConfigURL. For a fixed proxy server instead, set Mode to manual and fill in HTTPProxy.",
+  "tags": ["proxy", "network"],
+  "author": "mathiastornblom",
+  "review": ["Proxy"],
+  "policies": {
+    "Proxy": {
+      "Mode": "autoConfig",
+      "AutoConfigURL": "https://proxy.example.com/proxy.pac",
+      "Locked": true
+    }
+  }
+}

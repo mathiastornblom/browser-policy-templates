@@ -1,0 +1,30 @@
+{
+  "id": "thin-client-baseline",
+  "name": "Thin client baseline",
+  "description": "A calm starting point for shared thin clients: no welcome pages, terms or default-browser prompt, no feature tips, no saved passwords or imported data, no usage reports or studies, and no updates from inside Firefox, because they come with the system image.",
+  "tags": ["thin client", "UniconOS", "baseline"],
+  "author": "mathiastornblom",
+  "notes": "DisableAppUpdate turns off Firefox's own updates. Remove it on devices where Firefox keeps itself up to date.",
+  "policies": {
+    "DisableAppUpdate": true,
+    "DisableFirefoxStudies": true,
+    "DisableProfileImport": true,
+    "DisableTelemetry": true,
+    "DontCheckDefaultBrowser": true,
+    "NoDefaultBookmarks": true,
+    "OverrideFirstRunPage": "",
+    "OverridePostUpdatePage": "",
+    "PasswordManagerEnabled": false,
+    "ShowHomeButton": true,
+    "SkipTermsOfUse": true,
+    "UserMessaging": {
+      "ExtensionRecommendations": false,
+      "FeatureRecommendations": false,
+      "UrlbarInterventions": false,
+      "SkipOnboarding": true,
+      "MoreFromMozilla": false,
+      "FirefoxLabs": false,
+      "Locked": true
+    }
+  }
+}

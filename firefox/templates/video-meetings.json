@@ -1,0 +1,25 @@
+{
+  "id": "video-meetings",
+  "name": "Video meetings: camera, microphone and screen sharing",
+  "description": "Lets your meeting service use the camera and microphone and show notifications without asking every time, and allows it to share the screen. Other sites still have to ask. Replace the example meeting address with the services you use.",
+  "tags": ["video calls", "webcam", "microphone", "thin client"],
+  "author": "mathiastornblom",
+  "review": ["Permissions"],
+  "notes": "List each address without a path, for example https://meet.example.com. Wildcards don't work here. \"Block device access from websites\" also sets Permissions, so adding one of the two templates after the other replaces that policy.",
+  "policies": {
+    "Permissions": {
+      "Camera": {
+        "Allow": ["https://meet.example.com"]
+      },
+      "Microphone": {
+        "Allow": ["https://meet.example.com"]
+      },
+      "ScreenShare": {
+        "Allow": ["https://meet.example.com"]
+      },
+      "Notifications": {
+        "Allow": ["https://meet.example.com"]
+      }
+    }
+  }
+}

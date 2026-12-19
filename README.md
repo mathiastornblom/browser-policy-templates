@@ -30,6 +30,25 @@ Each generator downloads its folder's `index.json` when it starts and shows the 
 
 Templates with example values (such as `intranet.example.com`) mark them for review; the generators show them as **check value** until you change them.
 
+## Templates for Firefox
+
+| Template | What it does |
+| --- | --- |
+| [Thin client baseline](firefox/templates/thin-client-baseline.json) | No welcome pages, default-browser prompt, feature tips, import, saved passwords, usage reports or updates from inside Firefox. |
+| [Privacy: send less data](firefox/templates/privacy-less-data.json) | No usage reports, studies, search suggestions, Firefox Suggest, prefetching or sponsored content; blocks third-party cookies and trackers. |
+| [Security baseline](firefox/templates/security-baseline.json) | HTTPS only, TLS 1.2 or newer, no click-through on security warnings, no pop-ups, extensions or about:config. |
+| [Kiosk: one web app](firefox/templates/kiosk-single-web-app.json) | One start page and every other site blocked; no private windows, developer tools or file dialogs. |
+| [Shared PC: nothing left behind](firefox/templates/shared-pc-no-traces.json) | Clears all browsing data when Firefox closes; no saved passwords, form data or Mozilla account. |
+| [Company start page and bookmarks](firefox/templates/company-start-page.json) | Intranet as start and home page, managed bookmarks folder. |
+| [Company search engine](firefox/templates/company-search-engine.json) | Your own search service as the default search engine. |
+| [Single sign-on with Kerberos](firefox/templates/single-sign-on-kerberos.json) | Automatic sign-in to intranet sites with Kerberos or NTLM. |
+| [Proxy from a PAC file](firefox/templates/proxy-pac-file.json) | Proxy settings from your PAC script, locked for users. |
+| [Video meetings](firefox/templates/video-meetings.json) | Camera, microphone, screen sharing and notifications for your meeting service. |
+| [Block device access from websites](firefox/templates/block-device-access.json) | No location, serial ports, MIDI, game controllers or VR for websites; local network access must ask. |
+| [Devices with little memory](firefox/templates/low-memory-devices.json) | Unloads idle tabs when memory runs low, fewer processes, smaller memory cache. |
+
+Firefox has no recommended level, so these templates set `policies` only. They work in Firefox and Firefox ESR on Linux, Windows and macOS; a version that doesn't know a setting ignores it.
+
 ## On UniconOS / eLux
 
 eLux puts its own policy files in Chrome's managed folder (`/setup/google-chrome/managed/`), next to yours:

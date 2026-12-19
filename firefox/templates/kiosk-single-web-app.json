@@ -1,0 +1,38 @@
+{
+  "id": "kiosk-single-web-app",
+  "name": "Kiosk: one web app",
+  "description": "Opens one web address at start and on the Home button, and blocks every other site. No private windows, developer tools, bookmarks toolbar, saved passwords or file dialogs, and no access to Firefox's settings for add-ons, profiles or advanced preferences. Change the example address in both places before you use it.",
+  "tags": ["kiosk", "thin client", "web app"],
+  "author": "mathiastornblom",
+  "review": ["Homepage", "WebsiteFilter"],
+  "notes": "WebsiteFilter blocks all sites except the ones in Exceptions, so add every address the web app needs, such as its sign-in page. Start Firefox with --kiosk to also hide the address bar and toolbars; no policy does that.",
+  "policies": {
+    "AllowFileSelectionDialogs": false,
+    "BlockAboutAddons": true,
+    "BlockAboutConfig": true,
+    "BlockAboutProfiles": true,
+    "BlockAboutSupport": true,
+    "DisableDeveloperTools": true,
+    "DisableProfileImport": true,
+    "DisableSafeMode": true,
+    "DisableSetDesktopBackground": true,
+    "DisplayBookmarksToolbar": "never",
+    "DontCheckDefaultBrowser": true,
+    "Homepage": {
+      "URL": "https://app.example.com/",
+      "Locked": true,
+      "StartPage": "homepage-locked"
+    },
+    "NewTabPage": false,
+    "OverrideFirstRunPage": "",
+    "OverridePostUpdatePage": "",
+    "PasswordManagerEnabled": false,
+    "PrivateBrowsingModeAvailability": 1,
+    "ShowHomeButton": true,
+    "SkipTermsOfUse": true,
+    "WebsiteFilter": {
+      "Block": ["<all_urls>"],
+      "Exceptions": ["https://app.example.com/*"]
+    }
+  }
+}

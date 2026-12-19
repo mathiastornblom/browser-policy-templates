@@ -1,0 +1,16 @@
+{
+  "id": "single-sign-on-kerberos",
+  "name": "Single sign-on with Kerberos",
+  "description": "Signs users in to intranet sites automatically with their Kerberos (SPNEGO) or NTLM sign-in instead of a password prompt, for the sites you list. Users can't change the list. Put your own addresses in SPNEGO and NTLM.",
+  "tags": ["single sign-on", "Kerberos", "authentication", "intranet"],
+  "author": "mathiastornblom",
+  "review": ["Authentication"],
+  "notes": "Add a site to Delegated only when it has to pass the user's ticket on to another server. Remove NTLM if your sites use Kerberos only.",
+  "policies": {
+    "Authentication": {
+      "SPNEGO": ["https://intranet.example.com"],
+      "NTLM": ["https://intranet.example.com"],
+      "Locked": true
+    }
+  }
+}
