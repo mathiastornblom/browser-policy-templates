@@ -1,0 +1,21 @@
+{
+  "id": "thin-client-baseline",
+  "name": "Thin client baseline",
+  "description": "A calm starting point for shared thin clients: no default-browser prompt, no saved or imported passwords, no extra profiles or guest mode, no apps running in the background, and no usage reports.",
+  "tags": ["thin client", "UniconOS", "baseline"],
+  "author": "mathiastornblom",
+  "policies": {
+    "BackgroundModeEnabled": false,
+    "BrowserAddPersonEnabled": false,
+    "BrowserGuestModeEnabled": false,
+    "DefaultBrowserSettingEnabled": false,
+    "ImportAutofillFormData": false,
+    "ImportSavedPasswords": false,
+    "MetricsReportingEnabled": false,
+    "PasswordManagerEnabled": false,
+    "SuppressUnsupportedOSWarning": true
+  },
+  "recommended": {
+    "ShowHomeButton": true
+  }
+}

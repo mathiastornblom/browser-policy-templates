@@ -1,0 +1,21 @@
+{
+  "id": "chrome-no-google-account-or-ai",
+  "name": "Google Chrome: no Google sign-in, sync or AI",
+  "description": "For Google Chrome only. Turns off browser sign-in and sync, AI Mode and the generative AI helpers (Help me write, Tab compare, Create themes, AI in Autofill and DevTools), and stops Chrome from downloading the on-device AI model.",
+  "tags": ["Google Chrome", "AI", "privacy"],
+  "author": "mathiastornblom",
+  "browsers": ["chrome"],
+  "policies": {
+    "AIModeSettings": 1,
+    "AutofillGenAiSettings": 2,
+    "BrowserSignin": 0,
+    "BuiltInAIAPIsEnabled": false,
+    "CreateThemesSettings": 2,
+    "DevToolsGenAiSettings": 2,
+    "GenAILocalFoundationalModelSettings": 1,
+    "HelpMeWriteSettings": 2,
+    "SyncDisabled": true,
+    "TabCompareSettings": 2,
+    "ThirdPartyAiChatSettings": 1
+  }
+}

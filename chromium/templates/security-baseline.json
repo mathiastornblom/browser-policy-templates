@@ -1,0 +1,17 @@
+{
+  "id": "security-baseline",
+  "name": "Security baseline",
+  "description": "Standard Safe Browsing, blocks dangerous downloads and pop-ups, upgrades plain HTTP to HTTPS, keeps every site in its own process, turns off remote debugging, and blocks all extensions. Add the extensions you need to ExtensionInstallAllowlist, or change the blocklist.",
+  "tags": ["security", "hardening", "baseline"],
+  "author": "mathiastornblom",
+  "review": ["ExtensionInstallBlocklist"],
+  "policies": {
+    "DefaultPopupsSetting": 2,
+    "DownloadRestrictions": 1,
+    "ExtensionInstallBlocklist": ["*"],
+    "HttpsUpgradesEnabled": true,
+    "RemoteDebuggingAllowed": false,
+    "SafeBrowsingProtectionLevel": 1,
+    "SitePerProcess": true
+  }
+}

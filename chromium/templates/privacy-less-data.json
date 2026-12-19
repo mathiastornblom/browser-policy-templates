@@ -1,0 +1,19 @@
+{
+  "id": "privacy-less-data",
+  "name": "Privacy: send less data",
+  "description": "Turns off features that send typing, browsing or usage data to outside services: search suggestions, URL-keyed data collection, the spelling web service, network prediction, alternate error pages, and usage reports. Also blocks third-party cookies.",
+  "tags": ["privacy", "GDPR"],
+  "author": "mathiastornblom",
+  "policies": {
+    "AlternateErrorPagesEnabled": false,
+    "BlockThirdPartyCookies": true,
+    "DomainReliabilityAllowed": false,
+    "MetricsReportingEnabled": false,
+    "NetworkPredictionOptions": 2,
+    "PaymentMethodQueryEnabled": false,
+    "SearchSuggestEnabled": false,
+    "ShoppingListEnabled": false,
+    "SpellCheckServiceEnabled": false,
+    "UrlKeyedAnonymizedDataCollectionEnabled": false
+  }
+}

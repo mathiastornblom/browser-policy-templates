@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/mathiastornblom/browser-policy-templates/main/schema/template.schema.json",
+  "title": "Browser policy template",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "description"],
+  "anyOf": [{ "required": ["policies"] }, { "required": ["recommended"] }],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Same as the file name without .json." },
+    "name": { "type": "string", "maxLength": 80 },
+    "description": { "type": "string", "description": "What the template does and who it is for, in plain words." },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "author": { "type": "string", "description": "GitHub user name of the author." },
+    "browsers": { "type": "array", "items": { "enum": ["chromium", "chrome", "edge", "firefox"] }, "description": "Leave out to mean every browser of the folder. In chromium/: chromium, chrome." },
+    "minVersion": { "type": "integer", "minimum": 1, "description": "Lowest browser major version the template is meant for." },
+    "review": { "type": "array", "items": { "type": "string" }, "description": "Settings the user must change before use, such as example addresses." },
+    "notes": { "type": "string" },
+    "policies": { "type": "object", "description": "Mandatory settings: policy name to value, exactly as in the policy file." },
+    "recommended": { "type": "object", "description": "Recommended settings (Chromium and Edge only): policy name to value." }
+  }
+}

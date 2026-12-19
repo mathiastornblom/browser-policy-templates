@@ -1,0 +1,16 @@
+{
+  "id": "shared-pc-no-traces",
+  "name": "Shared PC: nothing left behind",
+  "description": "For devices that many people use in turn. Every session starts with a fresh profile that is deleted when the browser closes, and the browser never offers to store passwords or form data.",
+  "tags": ["shared device", "privacy", "thin client"],
+  "author": "mathiastornblom",
+  "policies": {
+    "BackgroundModeEnabled": false,
+    "BrowserAddPersonEnabled": false,
+    "BrowserGuestModeEnabled": false,
+    "ForceEphemeralProfiles": true,
+    "ImportAutofillFormData": false,
+    "ImportSavedPasswords": false,
+    "PasswordManagerEnabled": false
+  }
+}
