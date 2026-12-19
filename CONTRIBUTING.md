@@ -39,7 +39,7 @@ Use this when your team wants its own templates, maintained on its own schedule,
 1. On this repository's page, click **Use this template → Create a new repository**. Give it a name, for example `browser-policy-templates`, and make it **public** (the generators read it without signing in).
 2. In your new repository, delete the example templates you don't want from `chromium/templates/`, `edge/templates/` and `firefox/templates/`, and delete `sources.json`.
 3. Add your template files to the browser folders, as in Way B (*Add file → Upload files*). You can commit straight to `main`.
-4. Under **Settings → Actions → General → Workflow permissions**, choose **Read and write permissions** and save, so the *Templates* workflow can rebuild the `index.json` files. Check the **Actions** tab: after each change, the workflow checks your templates and commits the new index.
+4. Check the **Actions** tab: after each change, the *Templates* workflow checks your templates and commits the rebuilt `index.json` files. If it fails with a permission error when it pushes, go to **Settings → Actions → General → Workflow permissions**, choose **Read and write permissions**, save, and run the workflow again.
 5. In the generator, click **Templates**, open **Template sources**, type `your-name/browser-policy-templates` (or paste the repository link) and click **Add source**. Your templates appear with *from your-name/…* on them. Everyone who adds your repository sees them the same way.
 6. **Get listed (optional).** To have every generator show your templates without adding the source, open a pull request here that adds your repository to [`sources.json`](sources.json):
 
