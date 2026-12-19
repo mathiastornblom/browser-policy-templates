@@ -5,6 +5,7 @@
   "tags": ["kiosk", "thin client", "web app"],
   "author": "mathiastornblom",
   "review": ["HomepageLocation", "RestoreOnStartupURLs", "URLBlocklist"],
+  "notes": "On eLux: an application with a Homepage in Scout sets HomepageLocation, HomepageIsNewTabPage and ShowHomeButton itself, and eLux's values win over a file with the default name. Put the kiosk address in the application's Homepage in Scout. eLux already blocks file:// itself, except the Downloads folder.",
   "policies": {
     "BookmarkBarEnabled": false,
     "BrowserAddPersonEnabled": false,

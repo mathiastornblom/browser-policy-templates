@@ -19,6 +19,22 @@ BROWSERS = {
     "firefox": {"firefox"},
 }
 FIELDS = {"id", "name", "description", "tags", "author", "browsers", "minVersion", "review", "policies", "recommended", "notes"}
+# Policies that eLux (UniconOS) sets itself in Chrome's managed folder, and the
+# value it sets (None: depends on Scout settings). A chromium template that sets
+# one of them to another value must say in its notes what happens on eLux.
+# Keep in step with web/elux.json in chromium-policy-generator.
+ELUX = {
+    "AuthNegotiateDelegateAllowlist": None, "AuthServerAllowlist": None,
+    "AutoLaunchProtocolsFromOrigins": None, "AutoOpenFileTypes": ["ica", "rdp"],
+    "AutofillAddressEnabled": False, "AutofillCreditCardEnabled": False,
+    "DefaultDownloadDirectory": "/home/elux/Downloads", "DownloadDirectory": "/home/elux/Downloads",
+    "DefaultFileSystemReadGuardSetting": 2, "DefaultFileSystemWriteGuardSetting": 2,
+    "ExtensionInstallBlocklist": None,  # ["*"], but removed with CEP "GSSAPILibraryName": None,
+    "HighEfficiencyModeEnabled": True, "MemorySaverModeSavings": 2, "TotalMemoryLimitMb": None,
+    "HomepageIsNewTabPage": False, "HomepageLocation": None, "ShowHomeButton": True,
+    "PasswordManagerEnabled": False, "PromotionsEnabled": False, "ProxySettings": None,
+    "URLAllowlist": None, "URLBlocklist": ["file://*"],
+}
 ID = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 NAME = re.compile(r"^[A-Za-z0-9_.-]+$")
 
@@ -69,6 +85,11 @@ def check(path, folder):
             names.add(n)
     if not names:
         errors.append("set at least one policy in policies or recommended")
+    if folder == "chromium":
+        sets = {**t.get("policies", {}), **t.get("recommended", {})} if all(isinstance(t.get(k, {}), dict) for k in ("policies", "recommended")) else {}
+        clash = sorted(n for n, v in sets.items() if n in ELUX and (ELUX[n] is None or ELUX[n] != v))
+        if clash and "eLux" not in t.get("notes", ""):
+            errors.append(f"eLux sets {', '.join(clash)} itself; say in notes what happens on eLux (see CONTRIBUTING.md)")
     for n in t.get("review", []) if isinstance(t.get("review"), list) else []:
         if n not in names:
             errors.append(f"review: {n} is not set in this template")

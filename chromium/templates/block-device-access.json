@@ -4,6 +4,7 @@
   "description": "Websites can't ask for USB, HID, serial or Bluetooth devices, motion sensors, your location, local files and folders, or installed fonts. Good for thin clients and shared devices where no web app needs local hardware.",
   "tags": ["security", "privacy", "thin client", "hardware"],
   "author": "mathiastornblom",
+  "notes": "On eLux: eLux already blocks local file and folder access (DefaultFileSystemReadGuardSetting and ...WriteGuardSetting = 2) unless the application allows file system access in Scout. This template blocks reading even for those applications.",
   "policies": {
     "DefaultFileSystemReadGuardSetting": 2,
     "DefaultGeolocationSetting": 2,

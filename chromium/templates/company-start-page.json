@@ -5,6 +5,7 @@
   "tags": ["start page", "bookmarks", "intranet"],
   "author": "mathiastornblom",
   "review": ["HomepageLocation", "RestoreOnStartupURLs", "ManagedBookmarks"],
+  "notes": "On eLux: an application with a Homepage in Scout sets HomepageLocation, HomepageIsNewTabPage and ShowHomeButton itself, and eLux's values win over a file with the default name. Set the home page in Scout; the bookmarks and start pages still come from this template.",
   "policies": {
     "BookmarkBarEnabled": true,
     "HomepageIsNewTabPage": false,

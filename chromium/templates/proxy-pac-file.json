@@ -5,6 +5,7 @@
   "tags": ["proxy", "network"],
   "author": "mathiastornblom",
   "review": ["ProxySettings"],
+  "notes": "On eLux: each application's proxy settings in Scout set ProxySettings every time Chrome starts, and they win over this file. Set the proxy in Scout on eLux; this template is for other Linux devices.",
   "policies": {
     "ProxySettings": {
       "ProxyMode": "pac_script",

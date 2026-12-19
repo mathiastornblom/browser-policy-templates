@@ -30,6 +30,23 @@ Each generator downloads its folder's `index.json` when it starts and shows the 
 
 Templates with example values (such as `intranet.example.com`) mark them for review; the generators show them as **check value** until you change them.
 
+## On UniconOS / eLux
+
+eLux puts its own policy files in Chrome's managed folder (`/setup/google-chrome/managed/`), next to yours:
+
+| eLux file | When | Sets |
+| --- | --- | --- |
+| `unicon_default_settings.json` | always | `GSSAPILibraryName`, `AutoOpenFileTypes` (`ica`, `rdp`) |
+| `unicon_extension_blocklist.json` | unless the Chrome Enterprise (CEP) feature is installed | `ExtensionInstallBlocklist ["*"]` |
+| `unicon_url_blocklist.json` | unless CEP is installed | `URLBlocklist ["file://*"]`, `URLAllowlist` (the Downloads folder) |
+| `unicon_startup_settings.json` | each time an eLux application starts Chrome, from its settings in Scout | `ProxySettings`, `AuthServerAllowlist` and `AuthNegotiateDelegateAllowlist` (AllowSSOLists), download folder, `DefaultFileSystemRead/WriteGuardSetting` 2, home page and Home button (Homepage), `PromotionsEnabled` false |
+| `unicon_prompt_suppression.json` | when SuppressPrompts is on | `PasswordManagerEnabled`, `AutofillAddressEnabled`, `AutofillCreditCardEnabled` false, Citrix `AutoLaunchProtocolsFromOrigins` |
+| `google_chrome_memory_saver.json` | when the memory saver feature is installed | `HighEfficiencyModeEnabled`, `MemorySaverModeSavings` 2, `TotalMemoryLimitMb` |
+
+Chrome reads every file in the folder in name order, and when two files set the same policy, **the file whose name sorts last wins**. Chrome doesn't merge lists across files. A file with the generator's default name (`chrome-policies.json`) sorts before eLux's files, so eLux's values are used for these keys. That keeps eLux's protections in place; set those values in Scout instead. Name your file so it sorts later (for example `zz-chrome-policies.json`) only when you mean to replace eLux's value.
+
+Templates that touch one of these keys say what happens on eLux in their notes, and the Chromium generator marks these settings with an **eLux** tag and tells you which value wins.
+
 ## Share a template
 
 There are three ways, from easiest to most independent. [CONTRIBUTING.md](CONTRIBUTING.md) has every step.

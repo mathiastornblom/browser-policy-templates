@@ -5,6 +5,7 @@
   "tags": ["security", "hardening", "baseline"],
   "author": "mathiastornblom",
   "review": ["ExtensionInstallBlocklist"],
+  "notes": "On eLux: eLux already blocks all extensions itself (ExtensionInstallBlocklist [\"*\"]), except with the Chrome Enterprise (CEP) feature, where the cloud manages extensions. With CEP, remove ExtensionInstallBlocklist from this template, or it overrides the cloud setting.",
   "policies": {
     "DefaultPopupsSetting": 2,
     "DownloadRestrictions": 1,

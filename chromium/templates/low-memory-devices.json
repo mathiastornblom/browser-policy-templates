@@ -4,6 +4,7 @@
   "description": "Turns on Memory Saver, so tabs you haven't used for a while give back their memory, and stops the browser from keeping apps running in the background after it is closed. Helps older thin clients with 4 GB of memory or less.",
   "tags": ["thin client", "performance", "memory"],
   "author": "mathiastornblom",
+  "notes": "On eLux: the Chrome memory saver feature, when installed, sets HighEfficiencyModeEnabled, MemorySaverModeSavings (2) and a memory limit itself, and its values win over a file with the default name. Use this template on devices without that feature.",
   "policies": {
     "BackgroundModeEnabled": false,
     "HighEfficiencyModeEnabled": true,

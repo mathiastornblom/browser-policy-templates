@@ -5,6 +5,7 @@
   "tags": ["single sign-on", "Kerberos", "authentication", "intranet"],
   "author": "mathiastornblom",
   "review": ["AuthServerAllowlist"],
+  "notes": "On eLux: each application's AllowSSOLists in Scout sets AuthServerAllowlist every time Chrome starts (empty when not set), and it wins over this file. Put your servers in AllowSSOLists in Scout; AuthSchemes from this template still applies.",
   "policies": {
     "AuthSchemes": "digest,ntlm,negotiate",
     "AuthServerAllowlist": "*.example.com"
