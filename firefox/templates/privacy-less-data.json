@@ -1,0 +1,39 @@
+{
+  "id": "privacy-less-data",
+  "name": "Privacy: send less data",
+  "description": "Turns off features that send typing, browsing or usage data to outside services: usage reports, studies, search suggestions, Firefox Suggest, link prefetching, and sponsored content on the new tab page. Also blocks third-party cookies, trackers and fingerprinting scripts. Users can't turn these back on.",
+  "tags": ["privacy", "GDPR"],
+  "author": "mathiastornblom",
+  "notes": "Blocking all third-party cookies can break sign-in on sites that use another site for it. If that happens, add those sites to Cookies > Allow, or remove Cookies from the selection: Firefox then keeps third-party cookies separate for each site. On eLux: this turns on tracking protection, which eLux leaves off.",
+  "policies": {
+    "Cookies": {
+      "Behavior": "reject-foreign",
+      "BehaviorPrivateBrowsing": "reject-foreign",
+      "Locked": true
+    },
+    "DisableFeedbackCommands": true,
+    "DisableFirefoxStudies": true,
+    "DisableTelemetry": true,
+    "EnableTrackingProtection": {
+      "Value": true,
+      "Locked": true,
+      "Cryptomining": true,
+      "Fingerprinting": true,
+      "EmailTracking": true
+    },
+    "FirefoxHome": {
+      "SponsoredTopSites": false,
+      "Stories": false,
+      "SponsoredStories": false,
+      "Locked": true
+    },
+    "FirefoxSuggest": {
+      "WebSuggestions": false,
+      "SponsoredSuggestions": false,
+      "OnlineEnabled": false,
+      "Locked": true
+    },
+    "NetworkPrediction": false,
+    "SearchSuggestEnabled": false
+  }
+}

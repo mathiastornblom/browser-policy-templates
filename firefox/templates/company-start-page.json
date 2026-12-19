@@ -1,0 +1,33 @@
+{
+  "id": "company-start-page",
+  "name": "Company start page and bookmarks",
+  "description": "Opens your intranet at start and on the Home button, and adds a managed folder with company links to the bookmarks toolbar. Users keep their own bookmarks next to it, but can't change the start page. Change the example addresses before you use it.",
+  "tags": ["start page", "bookmarks", "intranet"],
+  "author": "mathiastornblom",
+  "review": ["Homepage", "ManagedBookmarks"],
+  "notes": "On eLux: this replaces the start page of every Firefox application in Scout, and eLux's own choice to hide the bookmarks toolbar.",
+  "policies": {
+    "DisplayBookmarksToolbar": "always",
+    "Homepage": {
+      "URL": "https://intranet.example.com/",
+      "Locked": true,
+      "StartPage": "homepage-locked"
+    },
+    "ManagedBookmarks": [
+      {
+        "toplevel_name": "Company links"
+      },
+      {
+        "name": "Intranet",
+        "url": "https://intranet.example.com/"
+      },
+      {
+        "name": "Support",
+        "url": "https://support.example.com/"
+      }
+    ],
+    "OverrideFirstRunPage": "",
+    "OverridePostUpdatePage": "",
+    "ShowHomeButton": true
+  }
+}

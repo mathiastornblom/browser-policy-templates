@@ -1,0 +1,25 @@
+{
+  "id": "company-search-engine",
+  "name": "Company search engine",
+  "description": "Adds your own search service and makes it the default in the address bar, also in private windows. Put your search address in URLTemplate, with {searchTerms} where the search words go.",
+  "tags": ["search", "intranet"],
+  "author": "mathiastornblom",
+  "review": ["SearchEngines"],
+  "notes": "Name, Default and DefaultPrivate must be the same text. The built-in search engines stay available; hide them with Remove.",
+  "policies": {
+    "SearchEngines": {
+      "Add": [
+        {
+          "Name": "Company search",
+          "Description": "Search the intranet",
+          "Alias": "company",
+          "Method": "GET",
+          "URLTemplate": "https://search.example.com/?q={searchTerms}"
+        }
+      ],
+      "Default": "Company search",
+      "DefaultPrivate": "Company search",
+      "PreventInstalls": true
+    }
+  }
+}

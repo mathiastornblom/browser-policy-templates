@@ -93,6 +93,8 @@ def check(path, folder):
     for n in t.get("review", []) if isinstance(t.get("review"), list) else []:
         if n not in names:
             errors.append(f"review: {n} is not set in this template")
+    if folder == "firefox":
+        errors += check_elux_firefox(t)
     return t, errors
 
 
@@ -106,6 +108,62 @@ def build(folder):
     found.sort(key=lambda t: t["name"].lower())
     index = {"schema": 1, "browser": folder, "templates": found}
     return json.dumps(index, indent=2, ensure_ascii=False) + "\n", problems
+
+
+# The same for Firefox: eLux's defaults (unicon.json) and what it adds when Firefox
+# starts. The user's file always wins there. Handlers and Preferences are left out,
+# because eLux merges them entry by entry.
+# Keep in step with web/elux.json in firefox-policy-generator.
+ELUX_FIREFOX = {
+    "BlockAboutAddons": True,
+    "BlockAboutConfig": True,
+    "BlockAboutProfiles": True,
+    "BlockAboutSupport": True,
+    "DisableSetDesktopBackground": True,
+    "DisableMasterPasswordCreation": True,
+    "DisableAppUpdate": True,
+    "DisableDeveloperTools": True,
+    "DisableFeedbackCommands": True,
+    "DisableFirefoxScreenshots": True,
+    "DisableFirefoxAccounts": True,
+    "DisableFirefoxStudies": True,
+    "DisableForgetButton": True,
+    "DisableFormHistory": True,
+    "DisablePocket": True,
+    "DisablePrivateBrowsing": True,
+    "DisableProfileImport": True,
+    "DisableProfileRefresh": True,
+    "DisableSafeMode": True,
+    "DisableSecurityBypass": {"InvalidCertificate": False, "SafeBrowsing": False},
+    "DisableSystemAddonUpdate": True,
+    "DisableTelemetry": True,
+    "DisplayBookmarksToolbar": False,
+    "DisplayMenuBar": False,
+    "DontCheckDefaultBrowser": True,
+    "EnableTrackingProtection": {"Value": False, "Locked": False},
+    "NoDefaultBookmarks": True,
+    "OfferToSaveLogins": False,
+    "OverrideFirstRunPage": "",
+    "InstallAddonsPermission": {"Default": False},
+    # From Scout or the device, when Firefox starts.
+    "Proxy": None,
+    "Homepage": None,
+    "SecurityDevices": None,
+    "RequestedLocales": None,
+    "Certificates": None,
+    "Authentication": None,
+    "AutoLaunchProtocolsFromOrigins": None,
+}
+
+
+def check_elux_firefox(t):
+    policies = t.get("policies", {})
+    if not isinstance(policies, dict):
+        return []
+    clash = sorted(n for n, v in policies.items() if n in ELUX_FIREFOX and (ELUX_FIREFOX[n] is None or ELUX_FIREFOX[n] != v))
+    if clash and "eLux" not in str(t.get("notes", "")):
+        return [f"eLux sets {', '.join(clash)} itself; say in notes what this replaces on eLux (see CONTRIBUTING.md)"]
+    return []
 
 
 REPO = re.compile(r"^(https://github\.com/)?[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9._-]{1,100}$")

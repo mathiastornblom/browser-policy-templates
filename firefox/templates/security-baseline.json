@@ -1,0 +1,25 @@
+{
+  "id": "security-baseline",
+  "name": "Security baseline",
+  "description": "Opens sites over HTTPS only, requires TLS 1.2 or newer, stops users from clicking past certificate and harmful-site warnings, blocks pop-ups and all extensions, and closes about:config. Allow the extensions you need with their own entry in ExtensionSettings.",
+  "tags": ["security", "hardening", "baseline"],
+  "author": "mathiastornblom",
+  "notes": "Intranet sites that only work over plain HTTP show a warning first; list them in HttpAllowlist. Sites with a certificate from your own authority stop working unless Firefox trusts it; add it with the Certificates policy. On eLux: this stops users from clicking past certificate and Safe Browsing warnings, which eLux allows.",
+  "policies": {
+    "BlockAboutConfig": true,
+    "DisableSecurityBypass": {
+      "InvalidCertificate": true,
+      "SafeBrowsing": true
+    },
+    "ExtensionSettings": {
+      "*": {
+        "installation_mode": "blocked"
+      }
+    },
+    "HttpsOnlyMode": "force_enabled",
+    "PopupBlocking": {
+      "Locked": true
+    },
+    "SSLVersionMin": "tls1.2"
+  }
+}

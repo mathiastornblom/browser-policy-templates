@@ -1,0 +1,26 @@
+{
+  "id": "shared-pc-no-traces",
+  "name": "Shared PC: nothing left behind",
+  "description": "For devices that many people use in turn. Firefox clears history, cookies, cache, form data, open sessions and site settings every time it closes, never saves passwords, addresses or cards, and doesn't let people sign in to a Mozilla account.",
+  "tags": ["shared device", "privacy", "thin client"],
+  "author": "mathiastornblom",
+  "notes": "Data is cleared when Firefox closes, so each user must close it. Downloaded files stay on the device. Newer Firefox versions also have ClearOnShutdown, which replaces SanitizeOnShutdown; this template uses SanitizeOnShutdown because it also works in Firefox ESR.",
+  "policies": {
+    "AutofillAddressEnabled": false,
+    "AutofillCreditCardEnabled": false,
+    "BlockAboutProfiles": true,
+    "DisableAccounts": true,
+    "DisableFormHistory": true,
+    "DisableProfileImport": true,
+    "PasswordManagerEnabled": false,
+    "SanitizeOnShutdown": {
+      "Cache": true,
+      "Cookies": true,
+      "FormData": true,
+      "History": true,
+      "Sessions": true,
+      "SiteSettings": true,
+      "Locked": true
+    }
+  }
+}

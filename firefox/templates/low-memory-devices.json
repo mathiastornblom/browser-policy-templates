@@ -1,0 +1,42 @@
+{
+  "id": "low-memory-devices",
+  "name": "Devices with little memory",
+  "description": "Lets Firefox unload tabs you haven't used for a while when memory runs low, keeps fewer pages and processes ready in the background, and limits the memory cache. Helps older thin clients with 4 GB of memory or less.",
+  "tags": ["thin client", "performance", "memory"],
+  "author": "mathiastornblom",
+  "notes": "Firefox has no single policy for this, so the template sets a few preferences. Going back a page can take a little longer. Preferences is one policy: adding this template replaces a Preferences policy you already have.",
+  "policies": {
+    "Preferences": {
+      "browser.cache.memory.capacity": {
+        "Value": 32768,
+        "Status": "default",
+        "Type": "number"
+      },
+      "browser.newtab.preload": {
+        "Value": false,
+        "Status": "default",
+        "Type": "boolean"
+      },
+      "browser.sessionhistory.max_total_viewers": {
+        "Value": 1,
+        "Status": "default",
+        "Type": "number"
+      },
+      "browser.tabs.unloadOnLowMemory": {
+        "Value": true,
+        "Status": "default",
+        "Type": "boolean"
+      },
+      "dom.ipc.processCount": {
+        "Value": 2,
+        "Status": "default",
+        "Type": "number"
+      },
+      "dom.ipc.processCount.webIsolated": {
+        "Value": 1,
+        "Status": "default",
+        "Type": "number"
+      }
+    }
+  }
+}

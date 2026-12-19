@@ -1,0 +1,39 @@
+{
+  "id": "block-device-access",
+  "name": "Block device access from websites",
+  "description": "Websites can't ask for your location, serial ports, MIDI devices, game controllers or virtual reality headsets, and must ask before they reach other devices on the local network. Good for thin clients and shared devices where no web app needs local hardware.",
+  "tags": ["security", "privacy", "thin client", "hardware"],
+  "author": "mathiastornblom",
+  "notes": "Firefox doesn't support USB, HID or Bluetooth access from websites, so there is nothing to block for those. Camera and microphone still ask; \"Video meetings\" also sets Permissions, so adding one of the two templates after the other replaces that policy.",
+  "policies": {
+    "DefaultSerialGuardSetting": 2,
+    "LocalNetworkAccess": {
+      "Enabled": true,
+      "BlockTrackers": true,
+      "EnablePrompting": true,
+      "Locked": true
+    },
+    "Permissions": {
+      "Location": {
+        "BlockNewRequests": true,
+        "Locked": true
+      },
+      "VirtualReality": {
+        "BlockNewRequests": true,
+        "Locked": true
+      }
+    },
+    "Preferences": {
+      "dom.gamepad.enabled": {
+        "Value": false,
+        "Status": "locked",
+        "Type": "boolean"
+      },
+      "dom.webmidi.enabled": {
+        "Value": false,
+        "Status": "locked",
+        "Type": "boolean"
+      }
+    }
+  }
+}
