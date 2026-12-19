@@ -1,0 +1,12 @@
+{
+  "id": "single-sign-on-kerberos",
+  "name": "Single sign-on with Kerberos",
+  "description": "Signs users in to intranet sites automatically with their Kerberos (Negotiate) or NTLM ticket instead of a password prompt, for the servers you list. Basic authentication over plain HTTP is not offered. Put your own domain in AuthServerAllowlist.",
+  "tags": ["single sign-on", "Kerberos", "authentication", "intranet"],
+  "author": "mathiastornblom",
+  "review": ["AuthServerAllowlist"],
+  "policies": {
+    "AuthSchemes": "digest,ntlm,negotiate",
+    "AuthServerAllowlist": "*.example.com"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "company-start-page",
+  "name": "Company start page and bookmarks",
+  "description": "Opens your intranet at start and on the Home button, and puts a managed bookmarks folder with company links on the bookmark bar. Users keep their own bookmarks next to it. Change the example addresses before you use it.",
+  "tags": ["start page", "bookmarks", "intranet"],
+  "author": "mathiastornblom",
+  "review": ["HomepageLocation", "RestoreOnStartupURLs", "ManagedBookmarks"],
+  "policies": {
+    "BookmarkBarEnabled": true,
+    "HomepageIsNewTabPage": false,
+    "HomepageLocation": "https://intranet.example.com/",
+    "ManagedBookmarks": [
+      { "toplevel_name": "Company" },
+      { "name": "Intranet", "url": "https://intranet.example.com/" },
+      { "name": "Help desk", "url": "https://helpdesk.example.com/" },
+      { "name": "Time reporting", "url": "https://time.example.com/" }
+    ],
+    "RestoreOnStartup": 4,
+    "RestoreOnStartupURLs": ["https://intranet.example.com/"],
+    "ShowHomeButton": true
+  }
+}

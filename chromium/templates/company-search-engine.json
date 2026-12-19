@@ -1,0 +1,14 @@
+{
+  "id": "company-search-engine",
+  "name": "Company search engine",
+  "description": "Makes your own search service the default search engine in the address bar. Put your search address in DefaultSearchProviderSearchURL, with {searchTerms} where the search words go.",
+  "tags": ["search", "intranet"],
+  "author": "mathiastornblom",
+  "review": ["DefaultSearchProviderName", "DefaultSearchProviderSearchURL", "DefaultSearchProviderKeyword"],
+  "policies": {
+    "DefaultSearchProviderEnabled": true,
+    "DefaultSearchProviderKeyword": "search",
+    "DefaultSearchProviderName": "Company search",
+    "DefaultSearchProviderSearchURL": "https://search.example.com/?q={searchTerms}"
+  }
+}

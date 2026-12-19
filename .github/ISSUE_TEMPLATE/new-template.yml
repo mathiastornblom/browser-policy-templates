@@ -1,0 +1,43 @@
+name: New template
+description: Suggest a template for the community set
+title: "New template: "
+labels: ["new template"]
+body:
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser
+      options:
+        - Chromium or Google Chrome
+        - Microsoft Edge
+        - Firefox
+    validations:
+      required: true
+  - type: textarea
+    id: purpose
+    attributes:
+      label: What is the template for?
+      description: Who would use it, and what does it change?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Browser version you tested with
+      placeholder: "159"
+  - type: textarea
+    id: file
+    attributes:
+      label: Template file
+      description: Drag the file that the generator saved (Templates → Save your selection as a template) into this box, or paste its contents.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Checks
+      options:
+        - label: The template holds no secrets, real internal host names, licence keys or enrolment tokens.
+          required: true
+        - label: I agree to publish the template under the MIT license.
+          required: true

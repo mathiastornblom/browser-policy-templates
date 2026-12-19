@@ -1,23 +1,54 @@
 # Browser policy templates
 
-Ready-made, community-maintained policy sets for the policy generators:
+Ready-made sets of browser policies for administrators, shared by the community. They are used by three free policy generators:
 
-- [chromium-policy-generator](https://github.com/mathiastornblom/chromium-policy-generator) (Chromium and Google Chrome): [`chromium/`](chromium/templates)
-- [edge-policy-generator](https://github.com/mathiastornblom/edge-policy-generator) (Microsoft Edge): [`edge/`](edge/templates)
-- [firefox-policy-generator](https://github.com/mathiastornblom/firefox-policy-generator) (Firefox): [`firefox/`](firefox/templates)
+| Generator | Folder here |
+| --- | --- |
+| [chromium-policy-generator](https://github.com/mathiastornblom/chromium-policy-generator) (Chromium and Google Chrome) | [`chromium/`](chromium/templates) |
+| [edge-policy-generator](https://github.com/mathiastornblom/edge-policy-generator) (Microsoft Edge) | [`edge/`](edge/templates) |
+| [firefox-policy-generator](https://github.com/mathiastornblom/firefox-policy-generator) (Firefox) | [`firefox/`](firefox/templates) |
 
-Each generator downloads its folder's `index.json` when it starts and lists the templates under **Templates**. Pick one to add its settings to your selection, or to replace your selection with it, and then change what you need before you download the policy file. Each generator also has a built-in copy of the templates for when it is offline.
+Each generator downloads its folder's `index.json` when it starts and shows the templates under **Templates**. Pick one to add its settings to your selection, or to replace your selection with it, then change what you need and download the policy file. The generators also have a built-in copy for when they are offline.
+
+## Templates for Chromium and Google Chrome
+
+| Template | What it does |
+| --- | --- |
+| [Thin client baseline](chromium/templates/thin-client-baseline.json) | No default-browser prompt, saved passwords, extra profiles, guest mode, background apps or usage reports. |
+| [Privacy: send less data](chromium/templates/privacy-less-data.json) | Turns off search suggestions, URL-keyed data collection, spelling service, network prediction and usage reports; blocks third-party cookies. |
+| [Security baseline](chromium/templates/security-baseline.json) | Safe Browsing, blocks dangerous downloads and pop-ups, HTTPS upgrades, site isolation, no remote debugging, no extensions. |
+| [Kiosk: one web app](chromium/templates/kiosk-single-web-app.json) | One start page; no incognito, guest mode, developer tools, downloads or local files. |
+| [Shared PC: nothing left behind](chromium/templates/shared-pc-no-traces.json) | Fresh profile every session, deleted when the browser closes; no saved passwords. |
+| [Company start page and bookmarks](chromium/templates/company-start-page.json) | Intranet as start and home page, managed bookmarks folder. |
+| [Company search engine](chromium/templates/company-search-engine.json) | Your own search service as the default search engine. |
+| [Single sign-on with Kerberos](chromium/templates/single-sign-on-kerberos.json) | Automatic sign-in to intranet sites with Kerberos or NTLM. |
+| [Proxy from a PAC file](chromium/templates/proxy-pac-file.json) | Proxy settings from your PAC script, locked for users. |
+| [Video meetings](chromium/templates/video-meetings.json) | Camera, microphone and screen sharing for your meeting service without prompts. |
+| [Block device access from websites](chromium/templates/block-device-access.json) | No USB, HID, serial, Bluetooth, sensors, location, local files or fonts for websites. |
+| [Devices with little memory](chromium/templates/low-memory-devices.json) | Memory Saver on, no background apps. |
+| [Google Chrome: no Google sign-in, sync or AI](chromium/templates/chrome-no-google-account-or-ai.json) | Google Chrome only: no browser sign-in, sync, AI Mode or generative AI helpers. |
+
+Templates with example values (such as `intranet.example.com`) mark them for review; the generators show them as **check value** until you change them.
+
+## Share a template
+
+There are three ways, from easiest to most independent. [CONTRIBUTING.md](CONTRIBUTING.md) has every step.
+
+1. **Suggest it in an issue.** No Git needed: [open a "New template" issue](../../issues/new?template=new-template.yml) and attach the file the generator saved for you. A maintainer adds it.
+2. **Add it here with a pull request**, right in the GitHub website. Your template then ships with the community set and in the generators' built-in copy.
+3. **Keep your own template repository.** Create a repository from this one with **Use this template**, put your templates in it, and add it in the generator under *Templates → Template sources*. You decide what goes in and when. Ask for it to be listed in [`sources.json`](sources.json), and every generator shows your templates to everyone.
 
 ## Layout
 
 ```
 <browser>/templates/<id>.json   one template per file; edit these
-<browser>/index.json            every template of the folder in one file; built by CI, do not edit
+<browser>/index.json            every template of the folder in one file; built by CI, don't edit
+sources.json                    other people's template repositories that the generators also read
 schema/template.schema.json     JSON Schema for a template file
 tools/build_index.py            checks the templates and rebuilds the index files
 ```
 
-## A template
+## A template file
 
 ```json
 {
@@ -53,10 +84,8 @@ tools/build_index.py            checks the templates and rebuilds the index file
 
 \* At least one of `policies` and `recommended`.
 
-The generators check every value against the official policy templates when you load a template, and skip settings that don't exist or have the wrong type, so a template can't break a policy file.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) to add or improve a template.
+The generators check every value against the official policy list when a template is loaded, and skip settings that don't exist or have the wrong type, so a template can't break a policy file.
 
 ## License
 
-MIT. By contributing a template you agree to publish it under the same license.
+MIT. By contributing a template you agree to publish it under the same license. This project is not affiliated with or endorsed by Google, Microsoft or Mozilla.

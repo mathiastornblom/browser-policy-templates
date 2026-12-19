@@ -87,9 +87,47 @@ def build(folder):
     return json.dumps(index, indent=2, ensure_ascii=False) + "\n", problems
 
 
+REPO = re.compile(r"^(https://github\.com/)?[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9._-]{1,100}$")
+
+
+def check_sources():
+    """sources.json lists other template repositories; only the community repository has one."""
+    path = ROOT / "sources.json"
+    if not path.exists():
+        return []
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as e:
+        return [f"sources.json: not valid JSON: {e}"]
+    if not isinstance(data, dict) or data.get("schema") != 1 or not isinstance(data.get("sources"), list):
+        return ['sources.json: must be {"schema": 1, "sources": [...]}']
+    errors, ids = [], set()
+    for i, s in enumerate(data["sources"]):
+        where = f"sources.json: entry {i + 1}"
+        if not isinstance(s, dict):
+            errors.append(f"{where}: must be an object")
+            continue
+        for k in sorted(set(s) - {"id", "name", "repo", "branch", "description", "browsers"}):
+            errors.append(f"{where}: unknown field {k!r}")
+        if not isinstance(s.get("id"), str) or not ID.match(s.get("id", "")):
+            errors.append(f"{where}: id: lower-case letters, digits and dashes only")
+        elif s["id"] in ids:
+            errors.append(f"{where}: id {s['id']!r} is used twice")
+        else:
+            ids.add(s["id"])
+        if not isinstance(s.get("name"), str) or not s["name"].strip():
+            errors.append(f"{where}: name is required text")
+        if not isinstance(s.get("repo"), str) or not REPO.match(s.get("repo", "").rstrip("/")):
+            errors.append(f"{where}: repo must be a GitHub repository, like https://github.com/owner/name")
+    return errors
+
+
 def main():
     check_only = "--check" in sys.argv[1:]
     failed = False
+    for p in check_sources():
+        print("error:", p)
+        failed = True
     for folder in BROWSERS:
         text, problems = build(folder)
         for p in problems:

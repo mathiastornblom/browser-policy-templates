@@ -1,0 +1,17 @@
+{
+  "id": "block-device-access",
+  "name": "Block device access from websites",
+  "description": "Websites can't ask for USB, HID, serial or Bluetooth devices, motion sensors, your location, local files and folders, or installed fonts. Good for thin clients and shared devices where no web app needs local hardware.",
+  "tags": ["security", "privacy", "thin client", "hardware"],
+  "author": "mathiastornblom",
+  "policies": {
+    "DefaultFileSystemReadGuardSetting": 2,
+    "DefaultGeolocationSetting": 2,
+    "DefaultLocalFontsSetting": 2,
+    "DefaultSensorsSetting": 2,
+    "DefaultSerialGuardSetting": 2,
+    "DefaultWebBluetoothGuardSetting": 2,
+    "DefaultWebHidGuardSetting": 2,
+    "DefaultWebUsbGuardSetting": 2
+  }
+}
