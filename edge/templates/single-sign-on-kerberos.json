@@ -1,0 +1,13 @@
+{
+  "id": "single-sign-on-kerberos",
+  "name": "Single sign-on with Kerberos",
+  "description": "Signs users in to intranet sites automatically with their Kerberos (Negotiate) or NTLM ticket instead of a password prompt, for the servers you list. Basic authentication over plain HTTP is not offered. Put your own domain in AuthServerAllowlist.",
+  "tags": ["single sign-on", "Kerberos", "authentication", "intranet"],
+  "author": "mathiastornblom",
+  "review": ["AuthServerAllowlist"],
+  "notes": "On eLux: each time an eLux application starts Edge, eLux sets AuthServerAllowlist itself, usually to an empty value, and with the default file name eLux's value wins. To use this list, give the policy file a name that sorts after eLux's files, such as zz-edge-policies.json. AuthSchemes applies either way.",
+  "policies": {
+    "AuthSchemes": "ntlm,negotiate",
+    "AuthServerAllowlist": "*.example.com"
+  }
+}

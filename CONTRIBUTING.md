@@ -65,6 +65,7 @@ Use this when your team wants its own templates, maintained on its own schedule,
 - Use the policy names and value types of the official policy list for that browser, and settings that work on Linux, since many users deploy to Linux thin clients.
 - Keep a template focused. Two small templates that people can combine are better than one large one.
 - In `chromium/`, set `"browsers": ["chrome"]` when a template uses policies that only work in Google Chrome (Google account, sync, Gemini and other AI features, Chrome Remote Desktop, cloud management).
-- In `chromium/`, check the keys eLux sets itself ([On UniconOS / eLux](README.md#on-uniconos--elux)). If your template sets one of them to another value, say in `notes` what happens on eLux, starting with "On eLux:". The check fails otherwise.
+- In `chromium/` and `edge/`, check the keys eLux sets itself ([On UniconOS / eLux](README.md#on-uniconos--elux)). If your template sets one of them to another value, say in `notes` what happens on eLux, starting with "On eLux:". The check fails otherwise.
+- In `edge/`, avoid policies that only work with a Microsoft Entra ID sign-in or cloud management, unless the template is about that.
 - Write the description in plain words for an administrator who has not read the policy documentation.
 - No logos, trademarks or branding of browser vendors or other companies.

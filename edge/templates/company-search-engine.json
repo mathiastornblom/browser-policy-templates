@@ -1,0 +1,15 @@
+{
+  "id": "company-search-engine",
+  "name": "Company search engine",
+  "description": "Makes your own search service the default search engine in the address bar. Put your search address in DefaultSearchProviderSearchURL, with {searchTerms} where the search words go.",
+  "tags": ["search", "intranet"],
+  "author": "mathiastornblom",
+  "review": ["DefaultSearchProviderName", "DefaultSearchProviderSearchURL", "DefaultSearchProviderKeyword"],
+  "notes": "Microsoft's description says some search settings only work on Windows devices joined to a domain or managed by MDM. That check is for Windows; on Linux, Edge reads the policy file in the managed folder.",
+  "policies": {
+    "DefaultSearchProviderEnabled": true,
+    "DefaultSearchProviderKeyword": "search",
+    "DefaultSearchProviderName": "Company search",
+    "DefaultSearchProviderSearchURL": "https://search.example.com/?q={searchTerms}"
+  }
+}

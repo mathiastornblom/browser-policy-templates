@@ -1,0 +1,25 @@
+{
+  "id": "no-sign-in-sync-or-extras",
+  "name": "Microsoft Edge: no sign-in, sync, Copilot or extras",
+  "description": "A plain browser without the Microsoft extras: no browser sign-in or sync, no sidebar, no Copilot suggestions in the address bar or chat on the new tab page, no AI writing help, AI themes or local AI model, and no shopping, Rewards, Drop, Workspaces, news feed or feature tips.",
+  "tags": ["Copilot", "AI", "sign-in", "sync", "privacy", "thin client"],
+  "author": "mathiastornblom",
+  "notes": "The Copilot button in the toolbar can only be hidden by policy for work profiles signed in with Microsoft Entra ID (Microsoft365CopilotChatIconEnabled), so it isn't in this template. With sign-in off, users can hide it themselves in Settings.",
+  "policies": {
+    "AIGenThemesEnabled": false,
+    "BrowserSignin": 0,
+    "ComposeInlineEnabled": false,
+    "CopilotAddressBarSuggestionsEnabled": false,
+    "EdgeEDropEnabled": false,
+    "EdgeShoppingAssistantEnabled": false,
+    "EdgeWorkspacesEnabled": false,
+    "GenAILocalFoundationalModelSettings": 1,
+    "HubsSidebarEnabled": false,
+    "MicrosoftEdgeInsiderPromotionEnabled": false,
+    "NewTabPageBingChatEnabled": false,
+    "NewTabPageContentEnabled": false,
+    "ShowMicrosoftRewards": false,
+    "ShowRecommendationsEnabled": false,
+    "SyncDisabled": true
+  }
+}

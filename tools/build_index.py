@@ -19,21 +19,35 @@ BROWSERS = {
     "firefox": {"firefox"},
 }
 FIELDS = {"id", "name", "description", "tags", "author", "browsers", "minVersion", "review", "policies", "recommended", "notes"}
-# Policies that eLux (UniconOS) sets itself in Chrome's managed folder, and the
-# value it sets (None: depends on Scout settings). A chromium template that sets
-# one of them to another value must say in its notes what happens on eLux.
-# Keep in step with web/elux.json in chromium-policy-generator.
+# Policies that eLux (UniconOS) sets itself in the browser's managed folder, per
+# folder here, and the value it sets (None: depends on Scout settings). A template
+# that sets one of them to another value must say in its notes what happens on eLux.
+# Keep in step with web/elux.json in chromium-policy-generator and edge-policy-generator.
 ELUX = {
-    "AuthNegotiateDelegateAllowlist": None, "AuthServerAllowlist": None,
-    "AutoLaunchProtocolsFromOrigins": None, "AutoOpenFileTypes": ["ica", "rdp"],
-    "AutofillAddressEnabled": False, "AutofillCreditCardEnabled": False,
-    "DefaultDownloadDirectory": "/home/elux/Downloads", "DownloadDirectory": "/home/elux/Downloads",
-    "DefaultFileSystemReadGuardSetting": 2, "DefaultFileSystemWriteGuardSetting": 2,
-    "ExtensionInstallBlocklist": None,  # ["*"], but removed with CEP "GSSAPILibraryName": None,
-    "HighEfficiencyModeEnabled": True, "MemorySaverModeSavings": 2, "TotalMemoryLimitMb": None,
-    "HomepageIsNewTabPage": False, "HomepageLocation": None, "ShowHomeButton": True,
-    "PasswordManagerEnabled": False, "PromotionsEnabled": False, "ProxySettings": None,
-    "URLAllowlist": None, "URLBlocklist": ["file://*"],
+    "chromium": {
+        "AuthNegotiateDelegateAllowlist": None, "AuthServerAllowlist": None,
+        "AutoLaunchProtocolsFromOrigins": None, "AutoOpenFileTypes": ["ica", "rdp"],
+        "AutofillAddressEnabled": False, "AutofillCreditCardEnabled": False,
+        "DefaultDownloadDirectory": "/home/elux/Downloads", "DownloadDirectory": "/home/elux/Downloads",
+        "DefaultFileSystemReadGuardSetting": 2, "DefaultFileSystemWriteGuardSetting": 2,
+        "ExtensionInstallBlocklist": None,  # ["*"], but removed with CEP
+        "GSSAPILibraryName": None,
+        "HighEfficiencyModeEnabled": True, "MemorySaverModeSavings": 2, "TotalMemoryLimitMb": None,
+        "HomepageIsNewTabPage": False, "HomepageLocation": None, "ShowHomeButton": True,
+        "PasswordManagerEnabled": False, "PromotionsEnabled": False, "ProxySettings": None,
+        "URLAllowlist": None, "URLBlocklist": ["file://*"],
+    },
+    # /setup/microsoft-edge/managed/: unicon_default_settings.json, unicon_startup_settings.json
+    # and unicon_prompt_suppression.json. ProxySettings is not set by eLux, but it replaces the
+    # older proxy policies that eLux does set, so a template with it must explain that too.
+    "edge": {
+        "AuthServerAllowlist": None, "AutoLaunchProtocolsFromOrigins": None,
+        "AutoOpenFileTypes": ["ica", "rdp"], "AutofillAddressEnabled": False, "AutofillCreditCardEnabled": False,
+        "DefaultDownloadDirectory": "/home/elux/Downloads", "DownloadDirectory": "/home/elux/Downloads",
+        "ExtensionInstallBlocklist": ["*"], "ExtensionManifestV2Availability": 2,
+        "PasswordManagerEnabled": False, "PromotionalTabsEnabled": False,
+        "ProxyBypassList": None, "ProxyMode": None, "ProxyPacUrl": None, "ProxyServer": None, "ProxySettings": None,
+    },
 }
 ID = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 NAME = re.compile(r"^[A-Za-z0-9_.-]+$")
@@ -85,9 +99,10 @@ def check(path, folder):
             names.add(n)
     if not names:
         errors.append("set at least one policy in policies or recommended")
-    if folder == "chromium":
+    if folder in ELUX:
+        elux = ELUX[folder]
         sets = {**t.get("policies", {}), **t.get("recommended", {})} if all(isinstance(t.get(k, {}), dict) for k in ("policies", "recommended")) else {}
-        clash = sorted(n for n, v in sets.items() if n in ELUX and (ELUX[n] is None or ELUX[n] != v))
+        clash = sorted(n for n, v in sets.items() if n in elux and (elux[n] is None or elux[n] != v))
         if clash and "eLux" not in t.get("notes", ""):
             errors.append(f"eLux sets {', '.join(clash)} itself; say in notes what happens on eLux (see CONTRIBUTING.md)")
     for n in t.get("review", []) if isinstance(t.get("review"), list) else []:

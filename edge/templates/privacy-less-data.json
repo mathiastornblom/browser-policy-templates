@@ -1,0 +1,22 @@
+{
+  "id": "privacy-less-data",
+  "name": "Privacy: send less data",
+  "description": "Turns off features that send typing, browsing or usage data to Microsoft or other services: diagnostic data, personalised ads and news, search suggestions, the web service for navigation errors, network prediction, cloud spelling and grammar checks, shopping and payment lookups, and feedback. Blocks third-party cookies, with balanced tracking prevention.",
+  "tags": ["privacy", "GDPR"],
+  "author": "mathiastornblom",
+  "policies": {
+    "AlternateErrorPagesEnabled": false,
+    "BlockThirdPartyCookies": true,
+    "DiagnosticData": 0,
+    "EdgeShoppingAssistantEnabled": false,
+    "ExperimentationAndConfigurationServiceControl": 1,
+    "MicrosoftEditorProofingEnabled": false,
+    "NetworkPredictionOptions": 2,
+    "PaymentMethodQueryEnabled": false,
+    "PersonalizationReportingEnabled": false,
+    "ResolveNavigationErrorsUseWebService": false,
+    "SearchSuggestEnabled": false,
+    "TrackingPrevention": 2,
+    "UserFeedbackAllowed": false
+  }
+}
