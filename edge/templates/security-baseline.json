@@ -1,0 +1,20 @@
+{
+  "id": "security-baseline",
+  "name": "Security baseline",
+  "description": "Blocks dangerous downloads and pop-ups, upgrades plain HTTP to HTTPS, keeps every site in its own process, warns about look-alike addresses, doesn't let users click through certificate errors, turns off remote debugging, and blocks all extensions. Add the extensions you need to ExtensionInstallAllowlist, or change the blocklist.",
+  "tags": ["security", "hardening", "baseline"],
+  "author": "mathiastornblom",
+  "review": ["ExtensionInstallBlocklist"],
+  "notes": "On eLux: eLux already blocks all extensions itself (ExtensionInstallBlocklist [\"*\"] in unicon_default_settings.json), so that line changes nothing there. Allowed extensions go in ExtensionInstallAllowlist.",
+  "policies": {
+    "BlockExternalExtensions": true,
+    "DefaultPopupsSetting": 2,
+    "DownloadRestrictions": 1,
+    "ExtensionInstallBlocklist": ["*"],
+    "HttpsUpgradesEnabled": true,
+    "RemoteDebuggingAllowed": false,
+    "SSLErrorOverrideAllowed": false,
+    "SitePerProcess": true,
+    "TyposquattingCheckerEnabled": true
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "kiosk-single-web-app",
+  "name": "Kiosk: one web app",
+  "description": "Opens one web address at start and on the Home button, and keeps users from wandering off: no InPrivate windows, guest mode or extra profiles, no developer tools, no downloads, no editing favorites, and no local files. Change the example address before you use it.",
+  "tags": ["kiosk", "thin client", "web app"],
+  "author": "mathiastornblom",
+  "review": ["HomepageLocation", "RestoreOnStartupURLs", "URLBlocklist"],
+  "notes": "On eLux: an eLux application also opens its own start address from Scout, next to these pages, so put the kiosk address there too. eLux tries to block file:// with an old policy name (URLBlacklist) that current Edge no longer lists, so keep URLBlocklist in this template.",
+  "policies": {
+    "BrowserAddProfileEnabled": false,
+    "BrowserGuestModeEnabled": false,
+    "DeveloperToolsAvailability": 2,
+    "DownloadRestrictions": 3,
+    "EditFavoritesEnabled": false,
+    "HomepageIsNewTabPage": false,
+    "HomepageLocation": "https://intranet.example.com/",
+    "InPrivateModeAvailability": 1,
+    "PasswordManagerEnabled": false,
+    "RestoreOnStartup": 4,
+    "RestoreOnStartupURLs": ["https://intranet.example.com/"],
+    "ShowHomeButton": true,
+    "TaskManagerEndProcessEnabled": false,
+    "URLBlocklist": ["file://*"]
+  }
+}

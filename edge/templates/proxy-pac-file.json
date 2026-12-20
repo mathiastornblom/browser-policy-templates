@@ -1,0 +1,15 @@
+{
+  "id": "proxy-pac-file",
+  "name": "Proxy from a PAC file",
+  "description": "Uses your proxy auto-configuration (PAC) script for every connection, and users can't change the proxy. Put the address of your own PAC file in ProxySettings. For a fixed proxy server instead, edit ProxySettings and choose fixed_servers.",
+  "tags": ["proxy", "network"],
+  "author": "mathiastornblom",
+  "review": ["ProxySettings"],
+  "notes": "On eLux: eLux sets the proxy from each application's settings in Scout with the older ProxyMode, ProxyServer and ProxyPacUrl policies. ProxySettings replaces all of them, whatever the file name, so with this template the proxy settings in Scout no longer apply to Edge.",
+  "policies": {
+    "ProxySettings": {
+      "ProxyMode": "pac_script",
+      "ProxyPacUrl": "https://proxy.example.com/proxy.pac"
+    }
+  }
+}

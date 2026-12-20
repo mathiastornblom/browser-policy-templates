@@ -1,0 +1,15 @@
+{
+  "id": "video-meetings",
+  "name": "Video meetings: camera, microphone and screen sharing",
+  "description": "Lets your meeting service use the camera and microphone without asking every time, and allows screen sharing. Other sites still have to ask. Replace the example meeting address with the services you use.",
+  "tags": ["video calls", "webcam", "microphone", "thin client"],
+  "author": "mathiastornblom",
+  "review": ["AudioCaptureAllowedUrls", "VideoCaptureAllowedUrls"],
+  "policies": {
+    "AudioCaptureAllowed": true,
+    "AudioCaptureAllowedUrls": ["https://meet.example.com"],
+    "ScreenCaptureAllowed": true,
+    "VideoCaptureAllowed": true,
+    "VideoCaptureAllowedUrls": ["https://meet.example.com"]
+  }
+}

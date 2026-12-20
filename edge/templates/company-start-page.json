@@ -1,0 +1,23 @@
+{
+  "id": "company-start-page",
+  "name": "Company start page and favorites",
+  "description": "Opens your intranet at start and on the Home button, and puts a managed favorites folder with company links on the favorites bar. Users keep their own favorites next to it. Change the example addresses before you use it.",
+  "tags": ["start page", "favorites", "bookmarks", "intranet"],
+  "author": "mathiastornblom",
+  "review": ["HomepageLocation", "RestoreOnStartupURLs", "ManagedFavorites"],
+  "notes": "On eLux: an eLux application also opens its own start address from Scout, next to these pages.",
+  "policies": {
+    "FavoritesBarEnabled": true,
+    "HomepageIsNewTabPage": false,
+    "HomepageLocation": "https://intranet.example.com/",
+    "ManagedFavorites": [
+      { "toplevel_name": "Company" },
+      { "name": "Intranet", "url": "https://intranet.example.com/" },
+      { "name": "Help desk", "url": "https://helpdesk.example.com/" },
+      { "name": "Time reporting", "url": "https://time.example.com/" }
+    ],
+    "RestoreOnStartup": 4,
+    "RestoreOnStartupURLs": ["https://intranet.example.com/"],
+    "ShowHomeButton": true
+  }
+}

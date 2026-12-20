@@ -1,0 +1,22 @@
+{
+  "id": "thin-client-baseline",
+  "name": "Thin client baseline",
+  "description": "A calm starting point for shared thin clients: no first-run welcome, default-browser prompt or import from other browsers, no saved or imported passwords, no extra profiles or guest mode, no feature tips, and no diagnostic data sent to Microsoft.",
+  "tags": ["thin client", "UniconOS", "baseline"],
+  "author": "mathiastornblom",
+  "policies": {
+    "AutoImportAtFirstRun": 4,
+    "BrowserAddProfileEnabled": false,
+    "BrowserGuestModeEnabled": false,
+    "DefaultBrowserSettingEnabled": false,
+    "DiagnosticData": 0,
+    "HideFirstRunExperience": true,
+    "ImportAutofillFormData": false,
+    "ImportSavedPasswords": false,
+    "PasswordManagerEnabled": false,
+    "ShowRecommendationsEnabled": false
+  },
+  "recommended": {
+    "ShowHomeButton": true
+  }
+}
